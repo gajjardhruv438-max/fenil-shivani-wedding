@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fenil &amp; Shivani — Shubh Vivah | 14 Feb 2027</title>
+  <meta name="description" content="With the blessings of our families, we joyfully invite you to celebrate the wedding of Fenil Mali &amp; Shivani Mali on 14 February 2027 in Surat." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="envelope-locked">
+  <!-- Falling Gold & Maroon Celebration Confetti -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       1. EMBOSSED IVORY ENVELOPE + ROYAL MAROON WAX SEAL
+  ========================================================== -->
+  <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Tap wax seal to reveal wedding invitation">
+    <div class="envelope-stage">
+      <div class="envelope-glow" aria-hidden="true"></div>
+
+      <!-- Top, Side & Bottom Embossed Diagonal Envelope Flaps -->
+      <div class="env-flap env-flap-left" aria-hidden="true">
+        <div class="emboss-side emboss-side-left"></div>
+      </div>
+      <div class="env-flap env-flap-right" aria-hidden="true">
+        <div class="emboss-side emboss-side-right"></div>
+      </div>
+      <div class="env-flap env-flap-bottom" aria-hidden="true">
+        <div class="emboss-corner emboss-bl"></div>
+        <div class="emboss-corner emboss-br"></div>
+      </div>
+      <div class="env-flap env-flap-top" aria-hidden="true">
+        <div class="emboss-corner emboss-tl"></div>
+        <div class="emboss-corner emboss-tr"></div>
+      </div>
+
+      <div class="envelope-ui">
+        <div class="tap-hint-group">
+          <p class="tap-hint-top">tap to reveal</p>
+          <span class="fleuron-mark" aria-hidden="true">&#10070;</span>
+        </div>
+
+        <!-- Organic Melted Royal Maroon Wax Seal with Detailed Twin Peacocks & Wreath -->
+        <button id="waxSealBtn" class="wax-seal-trigger" type="button" aria-label="Tap wax seal to open wedding invitation">
+          <svg class="wax-seal-svg" viewBox="0 0 180 180" aria-hidden="true">
+            <defs>
+              <radialGradient id="waxBodyGrad" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#9e1e24" />
+                <stop offset="48%" stop-color="#6c0d12" />
+                <stop offset="85%" stop-color="#480609" />
+                <stop offset="100%" stop-color="#320305" />
+              </radialGradient>
+              <radialGradient id="waxInnerGrad" cx="42%" cy="36%" r="64%">
+                <stop offset="0%" stop-color="#87161c" />
+                <stop offset="70%" stop-color="#5a090d" />
+                <stop offset="100%" stop-color="#3b0407" />
+              </radialGradient>
+              <linearGradient id="foilSilverGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7ead7" />
+                <stop offset="50%" stop-color="#e3c9a8" />
+                <stop offset="100%" stop-color="#bfa07a" />
+              </linearGradient>
+              <filter id="waxDropShadow" x="-15%" y="-15%" width="130%" height="135%">
+                <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#2b0709" flood-opacity="0.46" />
+              </filter>
+            </defs>
+
+            <!-- Irregular organic melted wax edge -->
+            <path
+              filter="url(#waxDropShadow)"
+              fill="url(#waxBodyGrad)"
+              d="M90,11 C104,9 114,15 124,16 C137,17 146,28 153,38 C163,48 168,59 166,73 C172,86 170,101 163,113 C165,127 156,140 144,148 C134,159 120,165 106,164 C93,171 78,170 66,164 C51,164 38,155 31,144 C20,136 14,121 16,107 C9,94 11,79 18,67 C17,53 25,40 36,32 C45,20 59,13 73,15 C79,12 85,11 90,11 Z"
+            />
+            <!-- Specular rim highlight on melted wax -->
+            <path
+              fill="none"
+              stroke="rgba(255,214,205,0.22)"
+              stroke-width="2"
+              d="M36,44 C46,26 68,18 92,19 C116,19 138,30 148,48"
+            />
+            <!-- Raised stamped circular rim -->
+            <circle cx="90" cy="90" r="59" fill="url(#waxInnerGrad)" stroke="#8c1c22" stroke-width="4" />
+            <circle cx="90" cy="90" r="55" fill="none" stroke="rgba(247,234,215,0.32)" stroke-width="1" />
+
+            <!-- Left Peacock -->
+            <g fill="none" stroke="url(#foilSilverGold)" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M51,70 C47,60 51,52 57,54 C54,57 54,62 56,67" stroke-width="1.6" />
+              <circle cx="55" cy="55" r="1.4" fill="#f7ead7" stroke="none" />
+              <path d="M56,51 L54,48 M58,51 L58,47" stroke-width="1" />
+              <path d="M52,69 C43,75 40,90 45,103 C50,94 54,84 55,75 Z" fill="rgba(247,234,215,0.18)" stroke-width="1.4" />
+              <path d="M44,98 C39,111 43,123 55,131" stroke-width="1.5" />
+              <path d="M48,103 C45,113 50,122 59,127" stroke-width="1.1" />
+            </g>
+
+            <!-- Right Peacock -->
+            <g fill="none" stroke="url(#foilSilverGold)" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M129,70 C133,60 129,52 123,54 C126,57 126,62 124,67" stroke-width="1.6" />
+              <circle cx="125" cy="55" r="1.4" fill="#f7ead7" stroke="none" />
+              <path d="M124,51 L126,48 M122,51 L122,47" stroke-width="1" />
+              <path d="M128,69 C137,75 140,90 135,103 C130,94 126,84 125,75 Z" fill="rgba(247,234,215,0.18)" stroke-width="1.4" />
+              <path d="M136,98 C141,111 137,123 125,131" stroke-width="1.5" />
+              <path d="M132,103 C135,113 130,122 121,127" stroke-width="1.1" />
+            </g>
+
+            <!-- Bottom Botanical Laurel Wreath -->
+            <g fill="none" stroke="url(#foilSilverGold)" stroke-width="1.3" stroke-linecap="round">
+              <path d="M54,129 C68,141 112,141 126,129" />
+              <path d="M64,133 L60,127 M74,136 L72,130 M85,138 L85,132 M95,138 L95,132 M106,136 L108,130 M116,133 L120,127" />
+              <circle cx="90" cy="138" r="2.2" fill="#f7ead7" stroke="none" />
+            </g>
+
+            <!-- Diagonal Monogram F & S -->
+            <text x="74" y="84" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="31" font-weight="600" fill="url(#foilSilverGold)">F</text>
+            <text x="90" y="96" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="18" fill="url(#foilSilverGold)">&amp;</text>
+            <text x="106" y="109" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="31" font-weight="600" fill="url(#foilSilverGold)">S</text>
+          </svg>
+        </button>
+
+        <div class="envelope-titles">
+          <div class="env-ornate-rule" aria-hidden="true">
+            <span></span><i>&#10070;</i><span></span>
+          </div>
+
+          <div class="shubh-swash-wrap">
+            <svg class="swash-curl left" viewBox="0 0 40 24" aria-hidden="true">
+              <path d="M38,6 C24,2 10,8 6,16 C3,21 10,23 14,19 C17,16 14,12 10,14" fill="none" stroke="#6f5b4e" stroke-width="1.3" stroke-linecap="round" />
+            </svg>
+            <p class="env-shubh">शुभ विवाह</p>
+            <svg class="swash-curl right" viewBox="0 0 40 24" aria-hidden="true">
+              <path d="M2,6 C16,2 30,8 34,16 C37,21 30,23 26,19 C23,16 26,12 30,14" fill="none" stroke="#6f5b4e" stroke-width="1.3" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <span class="fleuron-mark mid" aria-hidden="true">&#10070;</span>
+          <h1 class="env-couple">Fenil &amp; Shivani</h1>
+          <span class="fleuron-mark mid" aria-hidden="true">&#10070;</span>
+
+          <button id="openBtnPill" class="env-pill-btn" type="button">
+            <span class="play-square" aria-hidden="true">&#9654;</span>
+            <span>Tap to Open Invitation</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY ROYAL MAROON & GOLD NAVIGATION BAR
+  ========================================================== -->
+  <header id="royalNavbar" class="royal-navbar">
+    <div class="nav-desktop-wrap">
+      <nav class="nav-pill-bar" aria-label="Primary Navigation">
+        <a href="#hero" class="nav-pill-item active" data-section="hero">Home</a>
+        <a href="#functions" class="nav-pill-item" data-section="functions">Events</a>
+        <a href="#gallery" class="nav-pill-item" data-section="gallery">Gallery</a>
+        <a href="#blessings" class="nav-pill-item" data-section="blessings">Family</a>
+        <a href="#venue" class="nav-pill-item" data-section="venue">Venue</a>
+        <a href="#contact" class="nav-pill-item" data-section="contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="nav-mobile-bar">
+      <a href="#hero" class="mobile-brand">Fenil <span>&hearts;</span> Shivani</a>
+      <button
+        id="mobileMenuToggle"
+        class="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle Navigation Menu"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile 2-Column Grid Drawer -->
+    <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-hidden="true">
+      <div class="drawer-grid">
+        <a href="#hero" class="drawer-tile active" data-section="hero">Home</a>
+        <a href="#functions" class="drawer-tile" data-section="functions">Events</a>
+        <a href="#gallery" class="drawer-tile" data-section="gallery">Gallery</a>
+        <a href="#blessings" class="drawer-tile" data-section="blessings">Family</a>
+        <a href="#venue" class="drawer-tile" data-section="venue">Venue</a>
+        <a href="#contact" class="drawer-tile" data-section="contact">Contact</a>
+      </div>
+
+      <div class="drawer-actions">
+        <button id="openPassBtn" type="button" class="drawer-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z" />
+          </svg>
+          <span>QR Pass</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. FULL-SCREEN HERO COUPLE PORTRAIT WITH FLORAL MEDALLION
+  ========================================================== -->
+  <main id="mainContent">
+    <section id="hero" class="hero-cover">
+      <div class="hero-photo-stage">
+        <img src="images/couple-1.jpg" alt="Fenil and Shivani beside a golden floral arch" class="hero-bg-img" />
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <!-- Top & Bottom Marigold/Floral Garland Edge -->
+        <div class="floral-edge floral-edge-top" aria-hidden="true"></div>
+
+        <div class="hero-badge-card">
+          <div class="badge-floral-crown" aria-hidden="true"></div>
+          <p class="hero-mantra-tag">॥ श्री गणेशाय नमः ॥</p>
+          <h2 class="hero-names">Fenil <span>&amp;</span> Shivani</h2>
+          <p class="hero-invite-line">
+            Cordially invite you to celebrate their<br />
+            <strong>Shubh Vivah Ceremony</strong>
+          </p>
+          <p class="hero-date-tag">14 February 2027 &bull; 8:00 PM</p>
+        </div>
+
+        <a href="#blessings" class="scroll-circle-cue" aria-label="Scroll down to invitation">
+          <span class="scroll-label">SCROLL</span>
+          <span class="scroll-chevron">&#8964;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. TRADITIONAL PAPER BLESSINGS & FAMILY CARD
+    ========================================================== -->
+    <section id="blessings" class="paper-section blessings-section">
+      <div class="mandala-watermark" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="royal-paper-card reveal">
+          <!-- Ganesha Emblem -->
+          <div class="ganesh-emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="28" stroke="#c89b3c" stroke-width="1.2" stroke-dasharray="2 2" />
+              <path d="M32 14 C25 14 21 19 21 25 C21 30 25 33 29 34 C32 35 33 38 30 41 C28 43 26 42 25 40" stroke="#7c1319" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M22 21 C16 21 14 26 17 30 M42 21 C48 21 50 26 47 30" stroke="#c89b3c" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="32" cy="11" r="2.2" fill="#c89b3c" />
+              <path d="M26 49 Q32 45 38 49" stroke="#7c1319" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <p class="sanskrit-shloka">
+            ॥ श्री गणेशाय नमः ॥<br />
+            <span>With the blessings of our families, we joyfully invite you to celebrate our special day.</span>
+          </p>
+
+          <div class="thin-gold-rule"></div>
+
+          <p class="respect-label">Respected Families</p>
+          <p class="parents-intro">
+            Shri Maheshbhai Mali &amp; Smt. Bhartiben<br />
+            <small>&amp;</small><br />
+            Shri Dilipbhai Mali &amp; Smt. Naynaben
+          </p>
+
+          <div class="couple-lineage-block">
+            <div class="lineage-person">
+              <span class="lineage-title">Groom</span>
+              <h3>Fenil Mali</h3>
+              <p>Son of Shri Maheshbhai Mali &amp; Smt. Bhartiben</p>
+            </div>
+
+            <div class="sang-pill">Weds</div>
+
+            <div class="lineage-person">
+              <span class="lineage-title">Bride</span>
+              <h3>Shivani Mali</h3>
+              <p>Daughter of Shri Dilipbhai Mali &amp; Smt. Naynaben</p>
+            </div>
+          </div>
+
+          <p class="closing-bless-line">
+            Your gracious presence and heartfelt blessings will make our celebration truly memorable.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SAVE THE DATE — 3 INTERACTIVE SCRATCH GOLDEN HEARTS
+    ========================================================== -->
+    <section id="save-date" class="paper-section save-date-section">
+      <div class="mandala-watermark" aria-hidden="true"></div>
+
+      <div class="container center-text">
+        <h2 class="maroon-heading reveal">Save The Date</h2>
+        <p class="scratch-sub reveal">Tap or scratch the golden hearts to reveal</p>
+
+        <div class="hearts-row reveal" id="heartsRow">
+          <button type="button" class="heart-card" data-value="14" aria-label="Reveal day 14">
+            <span class="heart-foil">
+              <svg viewBox="0 0 100 92" class="heart-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="foilGold1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f7df8d" />
+                    <stop offset="50%" stop-color="#d4a238" />
+                    <stop offset="100%" stop-color="#b47e1c" />
+                  </linearGradient>
+                </defs>
+                <path d="M50 88 C50 88 8 60 8 30 C8 14 21 4 34 4 C42 4 48 9 50 15 C52 9 58 4 66 4 C79 4 92 14 92 30 C92 60 50 88 50 88 Z" fill="url(#foilGold1)" />
+              </svg>
+              <span class="sparkle-dots">+ + +</span>
+            </span>
+            <span class="heart-revealed">14</span>
+          </button>
+
+          <button type="button" class="heart-card" data-value="February" aria-label="Reveal month February">
+            <span class="heart-foil">
+              <svg viewBox="0 0 100 92" class="heart-svg" aria-hidden="true">
+                <path d="M50 88 C50 88 8 60 8 30 C8 14 21 4 34 4 C42 4 48 9 50 15 C52 9 58 4 66 4 C79 4 92 14 92 30 C92 60 50 88 50 88 Z" fill="url(#foilGold1)" />
+              </svg>
+              <span class="sparkle-dots">+ + +</span>
+            </span>
+            <span class="heart-revealed month-txt">Feb</span>
+          </button>
+
+          <button type="button" class="heart-card" data-value="2027" aria-label="Reveal year 2027">
+            <span class="heart-foil">
+              <svg viewBox="0 0 100 92" class="heart-svg" aria-hidden="true">
+                <path d="M50 88 C50 88 8 60 8 30 C8 14 21 4 34 4 C42 4 48 9 50 15 C52 9 58 4 66 4 C79 4 92 14 92 30 C92 60 50 88 50 88 Z" fill="url(#foilGold1)" />
+              </svg>
+              <span class="sparkle-dots">+ + +</span>
+            </span>
+            <span class="heart-revealed">2027</span>
+          </button>
+        </div>
+
+        <button type="button" id="revealAllHeartsBtn" class="reveal-all-link reveal">
+          Tap each heart (or reveal all)
+        </button>
+
+        <div class="journey-block reveal">
+          <p class="journey-title">The countdown to our forever begins...</p>
+
+          <div class="countdown-boxes" id="countdownTimer" aria-live="polite">
+            <div class="cd-card">
+              <span class="cd-val" id="cdDays">00</span>
+              <span class="cd-unit">Days</span>
+            </div>
+            <div class="cd-card">
+              <span class="cd-val" id="cdHours">00</span>
+              <span class="cd-unit">Hours</span>
+            </div>
+            <div class="cd-card">
+              <span class="cd-val" id="cdMinutes">00</span>
+              <span class="cd-unit">Minutes</span>
+            </div>
+            <div class="cd-card">
+              <span class="cd-val" id="cdSeconds">00</span>
+              <span class="cd-unit">Seconds</span>
+            </div>
+          </div>
+
+          <button id="saveCalendarBtn" type="button" class="save-cal-pill">
+            + Save 14 Feb 2027 to Calendar
+          </button>
+        </div>
+      </div>
+
+      <!-- Floral Garland Divider Strip -->
+      <div class="floral-garland-strip" aria-hidden="true"></div>
+    </section>
+
+    <!-- =========================================================
+         5. WEDDING CELEBRATIONS — ARCHED PHOTO CARDS + VENUE PILLS
+    ========================================================== -->
+    <section id="functions" class="paper-section functions-section">
+      <div class="container">
+        <div class="section-intro center-text reveal">
+          <h2 class="maroon-heading">Wedding Celebrations</h2>
+          <p class="section-sub-italic">Auspicious Ceremonies &amp; Moments of Joy</p>
+        </div>
+
+        <div class="ceremony-stack">
+          <!-- 1. SANGEET -->
+          <article class="ceremony-block reveal">
+            <div class="date-chip">&bull; 07 February 2027 &bull;</div>
+            <p class="ceremony-quote">Music, Dance &amp; Starlit Celebrations</p>
+
+            <div class="ceremony-arch-card">
+              <div class="arch-header-overlay">
+                <span class="arch-event-title">Sangeet</span>
+                <span class="arch-event-datetime">Sunday, 07 February 2027 &bull; 7:00 PM</span>
+              </div>
+              <div class="arch-photo-box">
+                <img src="images/couple-1.jpg" alt="Sangeet evening celebration portrait" loading="lazy" />
+              </div>
+
+              <div class="ceremony-info-pill">
+                <p><span class="pin-dot">&#128205;</span> <strong>Venue:</strong> Varjvilla Apartment, Nani Chipwad, Ambaji Road, Surat</p>
+                <p><span class="pin-dot">&#128339;</span> <strong>Time:</strong> 7:00 PM onwards</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. HALDI -->
+          <article class="ceremony-block reveal">
+            <div class="date-chip">&bull; 12 February 2027 &bull;</div>
+            <p class="ceremony-quote">Golden Turmeric, Laughter &amp; Blessings</p>
+
+            <div class="ceremony-arch-card haldi-accent">
+              <div class="arch-header-overlay">
+                <span class="arch-event-title">Haldi</span>
+                <span class="arch-event-datetime">Friday, 12 February 2027 &bull; 10:00 AM</span>
+              </div>
+              <div class="arch-photo-box">
+                <img src="images/couple-2.jpg" alt="Haldi celebration portrait" class="photo-haldi-center" loading="lazy" />
+              </div>
+
+              <div class="ceremony-info-pill">
+                <p><span class="pin-dot">&#128205;</span> <strong>Venue:</strong> Varjvilla Apartment, Nani Chipwad, Ambaji Road, Surat</p>
+                <p><span class="pin-dot">&#128339;</span> <strong>Time:</strong> 10:00 AM onwards</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. SAATAK -->
+          <article class="ceremony-block reveal">
+            <div class="date-chip">&bull; 14 February 2027 &bull;</div>
+            <p class="ceremony-quote">Sacred Morning Traditions &amp; Family Prayers</p>
+
+            <div class="ceremony-arch-card">
+              <div class="arch-header-overlay">
+                <span class="arch-event-title">Saatak</span>
+                <span class="arch-event-datetime">Sunday, 14 February 2027 &bull; 11:00 AM</span>
+              </div>
+              <div class="arch-photo-box">
+                <img src="images/couple-3.jpg" alt="Saatak ceremony couple portrait" loading="lazy" />
+              </div>
+
+              <div class="ceremony-info-pill">
+                <p><span class="pin-dot">&#128205;</span> <strong>Venue:</strong> Jogani Nagar Party Plot, Near Jyotindra Dave Garden, Adajan, Surat</p>
+                <p><span class="pin-dot">&#128339;</span> <strong>Time:</strong> 11:00 AM onwards</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. WEDDING -->
+          <article class="ceremony-block reveal">
+            <div class="date-chip">&bull; 14 February 2027 &bull;</div>
+            <p class="ceremony-quote">Two Souls Bound in Eternal Love</p>
+
+            <div class="ceremony-arch-card wedding-accent">
+              <div class="arch-header-overlay">
+                <span class="arch-event-title">Wedding</span>
+                <span class="arch-event-datetime">Sunday, 14 February 2027 &bull; 8:00 PM</span>
+              </div>
+              <div class="arch-photo-box">
+                <img src="images/couple-4.jpg" alt="Wedding ceremony couple portrait" loading="lazy" />
+              </div>
+
+              <div class="ceremony-info-pill">
+                <p><span class="pin-dot">&#128205;</span> <strong>Venue:</strong> Jogani Nagar Party Plot, Near Jyotindra Dave Garden, Adajan, Surat</p>
+                <p><span class="pin-dot">&#128339;</span> <strong>Time:</strong> 8:00 PM onwards</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. AUSPICIOUS WEDDING VENUE CARD + GOOGLE MAPS LINK
+    ========================================================== -->
+    <section id="venue" class="paper-section venue-section">
+      <div class="mandala-watermark" aria-hidden="true"></div>
+
+      <div class="container center-text">
+        <h2 class="maroon-heading reveal">Wedding Venue</h2>
+        <p class="section-sub-italic reveal">Where Our Forever Begins</p>
+
+        <div class="venue-showcase-card reveal">
+          <div class="venue-visual-header">
+            <img src="images/couple-2.jpg" alt="Festive wedding mandap backdrop" loading="lazy" />
+            <div class="venue-visual-overlay">
+              <span>Main Wedding Venue</span>
+            </div>
+          </div>
+
+          <div class="venue-card-body">
+            <h3 class="venue-title">Jogani Nagar Party Plot</h3>
+            <p class="venue-address-text">
+              Near Jyotindra Dave Garden, Adajan,<br />
+              Surat, Gujarat 395004
+            </p>
+            <p class="venue-timing-tag">
+              Saatak (11:00 AM) &amp; Wedding (8:00 PM) &bull; 14 February 2027
+            </p>
+
+            <div class="venue-btn-group">
+              <a
+                href="https://maps.app.goo.gl/5Uwcu4X8PagTJvpB6"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="maroon-pill-btn"
+              >
+                &#128205; View Location on Maps
+              </a>
+              <button type="button" id="copyAddressBtn" class="outline-maroon-btn">
+                Copy Address
+              </button>
+            </div>
+            <p id="copyToast" class="copy-toast" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- Secondary Pre-Wedding Address Pill -->
+        <div class="prewedding-venue-note reveal">
+          <p><strong>Pre-Wedding Venue (Sangeet &amp; Haldi):</strong> Varjvilla Apartment, Nani Chipwad, Ambaji Road, Surat</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. PHOTO GALLERY (WITH LIGHTBOX)
+    ========================================================== -->
+    <section id="gallery" class="paper-section gallery-section">
+      <div class="floral-garland-strip" aria-hidden="true"></div>
+
+      <div class="container center-text">
+        <h2 class="maroon-heading reveal">Captured Moments</h2>
+        <p class="section-sub-italic reveal">Tap any photograph to view full size</p>
+
+        <div class="reel-gallery-grid">
+          <figure class="reel-photo-card reveal">
+            <button type="button" class="gallery-trigger" data-index="0" aria-label="Open photo 1">
+              <img src="images/couple-1.jpg" alt="Fenil and Shivani beside a golden floral arch" loading="lazy" />
+              <figcaption>Golden Arch Moments</figcaption>
+            </button>
+          </figure>
+
+          <figure class="reel-photo-card reveal">
+            <button type="button" class="gallery-trigger" data-index="1" aria-label="Open photo 2">
+              <img src="images/couple-2.jpg" alt="Fenil and Shivani in festive decor" class="photo-haldi-center" loading="lazy" />
+              <figcaption>Festive Celebrations</figcaption>
+            </button>
+          </figure>
+
+          <figure class="reel-photo-card reveal">
+            <button type="button" class="gallery-trigger" data-index="2" aria-label="Open photo 3">
+              <img src="images/couple-3.jpg" alt="Close-up portrait of Fenil and Shivani with mehndi" loading="lazy" />
+              <figcaption>Joy &amp; Mehndi Glow</figcaption>
+            </button>
+          </figure>
+
+          <figure class="reel-photo-card reveal">
+            <button type="button" class="gallery-trigger" data-index="3" aria-label="Open photo 4">
+              <img src="images/couple-4.jpg" alt="Fenil and Shivani in festive floral attire" loading="lazy" />
+              <figcaption>Forever Together</figcaption>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. CONTACT & BLESSINGS FOOTER (NO RSVP)
+    ========================================================== -->
+    <footer id="contact" class="paper-footer">
+      <div class="floral-garland-strip" aria-hidden="true"></div>
+
+      <div class="container center-text reveal">
+        <h2 class="footer-blessings-title">With Love &amp; Blessings</h2>
+        <p class="footer-blessings-copy">
+          Your presence will bring immense joy to our celebration. Please bless the newlyweds as they begin their new journey together.
+        </p>
+
+        <div class="footer-heart-icon" aria-hidden="true">&#10084;</div>
+
+        <p class="footer-warmly">Warmly Invited By</p>
+        <p class="footer-family-name">Mali Family</p>
+
+        <div class="footer-phones">
+          <a href="tel:+919898125092" class="footer-phone-pill">&#9742; +91 98981 25092</a>
+          <a href="tel:+919924368837" class="footer-phone-pill">&#9742; +91 99243 68837</a>
+        </div>
+
+        <p class="footer-signoff">Fenil &amp; Shivani &bull; 14 February 2027 &bull; Surat</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Background Wedding Song -->
+  <audio id="bgWeddingAudio" loop preload="auto">
+    <source src="audio/wedding-song.mp4" type="audio/mp4" />
+  </audio>
+
+  <!-- Floating Compact Royal Maroon & Gold Music Button -->
+  <button
+    id="musicFab"
+    class="music-fab-circle"
+    type="button"
+    aria-label="Toggle Background Music"
+    aria-pressed="false"
+    title="Toggle Background Wedding Music"
+  >
+    <span id="musicIconOn" class="music-eq" aria-hidden="true" hidden>
+      <i></i><i></i><i></i>
+    </span>
+    <svg id="musicIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+      <path d="M9 18V6l10-2v12" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="6.5" cy="18" r="2.5" />
+      <circle cx="16.5" cy="16" r="2.5" />
+    </svg>
+  </button>
+
+  <!-- Photo Gallery Lightbox -->
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo Viewer" hidden>
+    <button type="button" id="lbClose" class="lb-close" aria-label="Close">&times;</button>
+    <button type="button" id="lbPrev" class="lb-nav lb-prev" aria-label="Previous">&#10094;</button>
+    <figure class="lb-figure">
+      <img id="lbImage" src="" alt="" />
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button type="button" id="lbNext" class="lb-nav lb-next" aria-label="Next">&#10095;</button>
+  </div>
+
+  <!-- Royal Invitation Pass Modal -->
+  <div id="qrPassModal" class="pass-modal" role="dialog" aria-modal="true" aria-label="Wedding Invitation Pass" hidden>
+    <div class="pass-card">
+      <button type="button" id="closePassBtn" class="pass-close" aria-label="Close Pass">&times;</button>
+      <p class="pass-kicker">॥ श्री गणेशाय नमः ॥</p>
+      <h3 class="pass-title">Fenil &amp; Shivani</h3>
+      <p class="pass-subtitle">Royal Wedding Invitation Pass</p>
+
+      <div class="pass-details-box">
+        <p><strong>Wedding Date:</strong> Sunday, 14 February 2027</p>
+        <p><strong>Time:</strong> 8:00 PM onwards</p>
+        <p><strong>Venue:</strong> Jogani Nagar Party Plot, Near Jyotindra Dave Garden, Adajan, Surat</p>
+        <p><strong>Contact:</strong> +91 98981 25092 &bull; +91 99243 68837</p>
+      </div>
+
+      <div class="pass-actions">
+        <a
+          href="https://maps.app.goo.gl/5Uwcu4X8PagTJvpB6"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pass-btn-gold"
+        >
+          Open Venue Map
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
