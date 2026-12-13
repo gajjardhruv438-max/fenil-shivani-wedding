@@ -1614,13 +1614,14 @@ body.envelope-locked {
 }
 
 /* =========================================================
-   ROYAL INVITATION PASS MODAL
+   ROYAL SCAN WEDDING INVITE QR MODAL
 ========================================================= */
 .pass-modal {
   position: fixed;
   inset: 0;
   z-index: 10001;
-  background: rgba(24, 3, 6, 0.86);
+  background: rgba(24, 3, 6, 0.78);
+  backdrop-filter: blur(4px);
   display: grid;
   place-items: center;
   padding: 1.25rem;
@@ -1632,95 +1633,135 @@ body.envelope-locked {
 
 .pass-card {
   position: relative;
-  width: min(410px, 100%);
-  background: linear-gradient(160deg, #4b0b12 0%, #2a0408 100%);
-  border: 1.5px solid #d4a238;
-  border-radius: 20px;
-  padding: 2rem 1.5rem 1.6rem;
+  width: min(390px, 100%);
+  background: #fcf7ee;
+  border: 1.5px solid #e2cba1;
+  border-radius: 22px;
+  padding: 1.9rem 1.4rem 1.5rem;
   text-align: center;
-  color: #fdf5e8;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  color: #3a080d;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+  overflow: hidden;
+}
+
+.pass-corner-tl,
+.pass-corner-br {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M2 22 L2 2 L22 2 M2 14 L14 2 M2 8 L8 2' fill='none' stroke='%23d4a238' stroke-width='1.3'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.75;
+}
+
+.pass-corner-tl {
+  top: 10px;
+  left: 10px;
+}
+
+.pass-corner-br {
+  bottom: 10px;
+  right: 10px;
+  transform: rotate(180deg);
 }
 
 .pass-close {
   position: absolute;
-  top: 0.75rem;
+  top: 0.85rem;
   right: 0.85rem;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  border: 1px solid rgba(212, 162, 56, 0.5);
-  background: rgba(34, 4, 8, 0.8);
-  color: #f9e6a2;
-  font-size: 1.3rem;
+  border: 1px solid rgba(169, 123, 30, 0.28);
+  background: #f3eadc;
+  color: #4a1c17;
+  font-size: 1.25rem;
+  line-height: 1;
   cursor: pointer;
+  display: grid;
+  place-items: center;
 }
 
-.pass-kicker {
-  font-family: var(--font-dev);
-  font-size: 0.9rem;
-  color: #f9e6a2;
+.pass-couple-top {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #5b141a;
+  margin-bottom: 0.35rem;
 }
 
-.pass-title {
-  font-family: var(--font-script);
-  font-size: 2.5rem;
-  font-weight: 400;
-  color: #f5d178;
-  line-height: 1.15;
-  margin-top: 0.25rem;
+.pass-heart {
+  color: #e6396b;
 }
 
-.pass-subtitle {
-  font-family: var(--font-display);
-  font-size: 0.74rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(253, 245, 232, 0.78);
-  margin-bottom: 1.1rem;
+.pass-heading {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #3b080d;
+  line-height: 1.2;
 }
 
-.pass-details-box {
-  background: rgba(255, 248, 236, 0.08);
-  border: 1px solid rgba(212, 162, 56, 0.35);
-  border-radius: 14px;
-  padding: 1rem;
-  text-align: left;
-  font-size: 0.88rem;
-  line-height: 1.55;
+.pass-desc {
+  margin: 0.55rem auto 0;
+  max-width: 280px;
+  font-size: 0.85rem;
+  color: #6b584e;
+  line-height: 1.45;
 }
 
-.pass-details-box strong {
-  color: #f9e6a2;
+.qr-frame-box {
+  width: min(215px, 72vw);
+  aspect-ratio: 1 / 1;
+  margin: 1.15rem auto 0.9rem;
+  padding: 12px;
+  background: #ffffff;
+  border: 1.5px solid #e6cf9f;
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(92, 18, 24, 0.1);
 }
 
-.pass-actions {
+.qr-code-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pass-url-label {
+  font-size: 0.78rem;
+  color: #7c675b;
+  word-break: break-all;
+  margin-bottom: 1.05rem;
+}
+
+.whatsapp-share-btn {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 0.7rem;
-  margin-top: 1.25rem;
-}
-
-.pass-btn-gold {
-  padding: 0.68rem 1.25rem;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.82rem 1.25rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #f5d178, #dfb04c);
-  color: #26080b;
-  font-size: 0.84rem;
+  background: linear-gradient(135deg, #7c1118 0%, #48060b 100%);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
+  box-shadow: 0 8px 20px rgba(72, 6, 11, 0.28);
+  transition: transform 0.2s ease;
 }
 
-.pass-btn-outline {
-  padding: 0.65rem 1.15rem;
-  border-radius: 999px;
-  border: 1px solid #d4a238;
-  background: transparent;
-  color: #f9e6a2;
-  font-size: 0.84rem;
-  font-weight: 600;
-  cursor: pointer;
+.whatsapp-share-btn:hover {
+  transform: translateY(-2px);
+}
+
+.whatsapp-share-btn svg {
+  width: 17px;
+  height: 17px;
 }
 
 @media print {
