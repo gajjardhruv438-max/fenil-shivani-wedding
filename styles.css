@@ -844,21 +844,29 @@ body:not(.envelope-locked) .scroll-circle-cue {
   inset: 0;
   display: grid;
   place-items: center;
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 4vw, 1.65rem);
-  font-weight: 700;
-  color: var(--maroon-royal);
-  background: radial-gradient(circle, #fffdf9 0%, #f6ead6 100%);
-  border: 2px solid var(--gold-main);
-  border-radius: 50%;
-  box-shadow: 0 8px 20px rgba(126, 19, 25, 0.14);
+  filter: drop-shadow(0 8px 16px rgba(126, 19, 25, 0.34));
   opacity: 0;
   transform: scale(0.55) rotate(-8deg);
   transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.heart-revealed.month-txt {
-  font-size: clamp(1.1rem, 3.4vw, 1.35rem);
+.heart-revealed-val {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 10%;
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 3.6vw, 1.5rem);
+  font-weight: 700;
+  color: #fff6dc;
+  text-shadow: 0 2px 8px rgba(40, 4, 7, 0.55);
+  pointer-events: none;
+}
+
+.heart-revealed.month-txt .heart-revealed-val,
+.heart-revealed.year-txt .heart-revealed-val {
+  font-size: clamp(0.96rem, 2.9vw, 1.18rem);
 }
 
 .heart-card.revealed .heart-foil {
@@ -883,17 +891,21 @@ body:not(.envelope-locked) .scroll-circle-cue {
 .countdown-boxes {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.65rem;
-  max-width: 440px;
+  gap: 0.68rem;
+  max-width: 460px;
   margin: 0 auto;
 }
 
 .cd-card {
-  background: var(--ivory-card);
-  border: 1px solid var(--gold-line);
-  border-radius: 12px;
-  padding: 0.85rem 0.4rem;
-  box-shadow: 0 6px 16px rgba(74, 24, 20, 0.07);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(165deg, #86161d 0%, #5c0b10 58%, #3d0609 100%);
+  border: 1.5px solid rgba(230, 189, 98, 0.78);
+  border-radius: 22px 22px 14px 14px;
+  padding: 1.05rem 0.4rem 0.78rem;
+  box-shadow:
+    0 12px 24px rgba(74, 12, 16, 0.26),
+    inset 0 0 0 3px rgba(249, 230, 162, 0.14);
   opacity: 0;
   transform: translateY(16px) scale(0.95);
   transition:
@@ -901,6 +913,35 @@ body:not(.envelope-locked) .scroll-circle-cue {
     transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.25s ease;
 }
+
+.cd-card::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--gold-light);
+  transform: translateX(-50%) rotate(45deg);
+  box-shadow: 0 0 8px rgba(249, 230, 162, 0.65);
+  opacity: 0.9;
+}
+
+.cd-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 238, 186, 0.2), transparent);
+  animation: pillShimmer 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cd-card:nth-child(2)::after { animation-delay: 0.4s; }
+.cd-card:nth-child(3)::after { animation-delay: 0.8s; }
+.cd-card:nth-child(4)::after { animation-delay: 1.2s; }
 
 .journey-block.visible .cd-card {
   opacity: 1;
@@ -913,16 +954,21 @@ body:not(.envelope-locked) .scroll-circle-cue {
 .journey-block.visible .cd-card:nth-child(4) { transition-delay: 0.3s; }
 
 .cd-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 22px rgba(74, 24, 20, 0.12);
+  transform: translateY(-4px);
+  box-shadow:
+    0 16px 28px rgba(74, 12, 16, 0.34),
+    inset 0 0 0 3px rgba(249, 230, 162, 0.24);
 }
 
 .cd-val {
+  position: relative;
+  z-index: 1;
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  font-size: clamp(1.42rem, 4.4vw, 1.88rem);
   font-weight: 700;
-  color: var(--ink-dark);
+  color: #fbe6a2;
+  text-shadow: 0 2px 10px rgba(212, 162, 56, 0.35);
   line-height: 1.1;
 }
 
@@ -931,12 +977,17 @@ body:not(.envelope-locked) .scroll-circle-cue {
 }
 
 .cd-unit {
+  position: relative;
+  z-index: 1;
   display: block;
-  margin-top: 0.25rem;
-  font-size: 0.7rem;
+  margin: 0.42rem 0.35rem 0;
+  padding-top: 0.36rem;
+  border-top: 1px solid rgba(249, 230, 162, 0.25);
+  font-size: 0.64rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
+  letter-spacing: 0.12em;
+  color: #f4deb0;
 }
 
 /* Floral Garland Divider */
@@ -1470,7 +1521,7 @@ body:not(.envelope-locked) .scroll-circle-cue {
 
 @keyframes cdTickPop {
   0% { transform: scale(1); }
-  45% { transform: scale(1.14); color: var(--maroon-royal); }
+  45% { transform: scale(1.14); color: #ffffff; text-shadow: 0 0 14px rgba(249, 230, 162, 0.85); }
   100% { transform: scale(1); }
 }
 
