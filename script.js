@@ -128,14 +128,10 @@
      3. SAVE THE DATE — 3 INTERACTIVE GOLDEN HEARTS
   ========================================================= */
   const heartCards = Array.from(document.querySelectorAll('.heart-card'));
-  const revealAllHeartsBtn = document.getElementById('revealAllHeartsBtn');
 
   function revealHeart(card) {
     if (!card || card.classList.contains('revealed')) return;
     card.classList.add('revealed');
-    if (heartCards.every((c) => c.classList.contains('revealed')) && revealAllHeartsBtn) {
-      revealAllHeartsBtn.textContent = '14 February 2027 — Save the Date!';
-    }
   }
 
   heartCards.forEach((card) => {
@@ -146,14 +142,6 @@
       }
     });
   });
-
-  if (revealAllHeartsBtn) {
-    revealAllHeartsBtn.addEventListener('click', () => {
-      heartCards.forEach((card, idx) => {
-        window.setTimeout(() => revealHeart(card), idx * 140);
-      });
-    });
-  }
 
   /* =========================================================
      4. LIVE COUNTDOWN (14 FEB 2027, 8:00 PM IST)
@@ -182,39 +170,8 @@
   window.setInterval(updateCountdown, 1000);
 
   /* =========================================================
-     5. SAVE TO CALENDAR (.ICS) & COPY VENUE ADDRESS
+     5. COPY VENUE ADDRESS
   ========================================================= */
-  const saveCalendarBtn = document.getElementById('saveCalendarBtn');
-  if (saveCalendarBtn) {
-    saveCalendarBtn.addEventListener('click', () => {
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Fenil & Shivani Wedding//EN',
-        'BEGIN:VEVENT',
-        'UID:fenil-shivani-20270214@surat',
-        'DTSTAMP:20261211T070000Z',
-        'DTSTART:20270214T143000Z',
-        'DTEND:20270214T183000Z',
-        'SUMMARY:Fenil & Shivani Wedding Celebration',
-        'LOCATION:Jogani Nagar Party Plot, Near Jyotindra Dave Garden, Adajan, Surat, Gujarat 395004',
-        'DESCRIPTION:With the blessings of our families, we joyfully invite you to celebrate our special day.',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Fenil-Shivani-Wedding-14Feb2027.ics';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    });
-  }
-
   const copyAddressBtn = document.getElementById('copyAddressBtn');
   const copyToast = document.getElementById('copyToast');
   const venueAddress =
@@ -255,67 +212,7 @@
   }
 
   /* =========================================================
-     6. PHOTO GALLERY LIGHTBOX
-  ========================================================= */
-  const galleryTriggers = Array.from(document.querySelectorAll('.gallery-trigger'));
-  const lightboxModal = document.getElementById('lightboxModal');
-  const lbImage = document.getElementById('lbImage');
-  const lbCaption = document.getElementById('lbCaption');
-  const lbClose = document.getElementById('lbClose');
-  const lbPrev = document.getElementById('lbPrev');
-  const lbNext = document.getElementById('lbNext');
-
-  const galleryPhotos = galleryTriggers.map((btn) => {
-    const img = btn.querySelector('img');
-    const cap = btn.querySelector('figcaption');
-    return {
-      src: img ? img.getAttribute('src') : '',
-      alt: img ? img.getAttribute('alt') : '',
-      caption: cap ? cap.textContent : ''
-    };
-  });
-
-  let currentIdx = 0;
-
-  function openLightbox(idx) {
-    if (!galleryPhotos.length || !lightboxModal) return;
-    currentIdx = (idx + galleryPhotos.length) % galleryPhotos.length;
-    const item = galleryPhotos[currentIdx];
-    lbImage.src = item.src;
-    lbImage.alt = item.alt;
-    lbCaption.textContent = item.caption;
-    lightboxModal.hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    if (!lightboxModal) return;
-    lightboxModal.hidden = true;
-    document.body.style.overflow = '';
-  }
-
-  galleryTriggers.forEach((btn, idx) => {
-    btn.addEventListener('click', () => openLightbox(idx));
-  });
-
-  if (lbClose) lbClose.addEventListener('click', closeLightbox);
-  if (lbPrev) lbPrev.addEventListener('click', () => openLightbox(currentIdx - 1));
-  if (lbNext) lbNext.addEventListener('click', () => openLightbox(currentIdx + 1));
-  if (lightboxModal) {
-    lightboxModal.addEventListener('click', (e) => {
-      if (e.target === lightboxModal) closeLightbox();
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (!lightboxModal || lightboxModal.hidden) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') openLightbox(currentIdx - 1);
-    if (e.key === 'ArrowRight') openLightbox(currentIdx + 1);
-  });
-
-  /* =========================================================
-     7. FALLING GOLD & MAROON CONFETTI PETALS (LIKE VIDEO)
+     6. FALLING GOLD & MAROON CONFETTI PETALS (LIKE VIDEO)
   ========================================================= */
   const canvas = document.getElementById('confettiCanvas');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -373,7 +270,7 @@
   }
 
   /* =========================================================
-     8. STICKY PILL NAVBAR, MOBILE DRAWER & PASS / PDF ACTIONS
+     7. STICKY PILL NAVBAR, MOBILE DRAWER & PASS / PDF ACTIONS
   ========================================================= */
   const mobileMenuToggle = document.getElementById('mobileMenuToggle');
   const mobileNavDrawer = document.getElementById('mobileNavDrawer');
@@ -408,7 +305,7 @@
   });
 
   // Scroll-spy for desktop pill bar and mobile drawer tiles
-  const trackedIds = ['hero', 'functions', 'gallery', 'blessings', 'venue', 'contact'];
+  const trackedIds = ['hero', 'functions', 'blessings', 'venue', 'contact'];
   const trackedEls = trackedIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
