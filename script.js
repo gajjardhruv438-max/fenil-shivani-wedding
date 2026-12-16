@@ -1,6 +1,31 @@
 (() => {
   'use strict';
 
+  const canvas = document.getElementById('confettiCanvas');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const burstParticles = [];
+  const confettiColors = ['#d4a238', '#f0cf7b', '#9d1b22', '#e89d6c'];
+
+  function spawnBurst(x, y, count = 24) {
+    if (!canvas || reducedMotion) return;
+    for (let i = 0; i < count; i += 1) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const speed = Math.random() * 4.5 + 2.2;
+      burstParticles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.6,
+        w: Math.random() * 6 + 3.5,
+        h: Math.random() * 3.5 + 2,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.22,
+        color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+        life: 1
+      });
+    }
+  }
+
   /* =========================================================
      1. BACKGROUND WEDDING SONG PLAYER
   ========================================================= */
@@ -111,6 +136,7 @@
     }
     document.body.classList.remove('envelope-locked');
     startMusic();
+    spawnBurst(window.innerWidth / 2, window.innerHeight * 0.45, 36);
 
     window.setTimeout(() => {
       if (envelopeOverlay) {
@@ -132,6 +158,8 @@
   function revealHeart(card) {
     if (!card || card.classList.contains('revealed')) return;
     card.classList.add('revealed');
+    const rect = card.getBoundingClientRect();
+    spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
   }
 
   heartCards.forEach((card) => {
@@ -153,21 +181,31 @@
 
   const weddingTime = new Date('2027-02-14T20:00:00+05:30').getTime();
 
-  function updateCountdown() {
+  function setCountdownVal(el, nextText, animate) {
+    if (!el || el.textContent === nextText) return;
+    el.textContent = nextText;
+    if (animate && !reducedMotion) {
+      el.classList.remove('tick-pop');
+      void el.offsetWidth;
+      el.classList.add('tick-pop');
+    }
+  }
+
+  function updateCountdown(animate = true) {
     const diff = Math.max(0, weddingTime - Date.now());
     const d = Math.floor(diff / (1000 * 60 * 60 * 24));
     const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
     const m = Math.floor((diff / (1000 * 60)) % 60);
     const s = Math.floor((diff / 1000) % 60);
 
-    if (cdDays) cdDays.textContent = String(d).padStart(2, '0');
-    if (cdHours) cdHours.textContent = String(h).padStart(2, '0');
-    if (cdMinutes) cdMinutes.textContent = String(m).padStart(2, '0');
-    if (cdSeconds) cdSeconds.textContent = String(s).padStart(2, '0');
+    setCountdownVal(cdDays, String(d).padStart(2, '0'), animate);
+    setCountdownVal(cdHours, String(h).padStart(2, '0'), animate);
+    setCountdownVal(cdMinutes, String(m).padStart(2, '0'), animate);
+    setCountdownVal(cdSeconds, String(s).padStart(2, '0'), animate);
   }
 
-  updateCountdown();
-  window.setInterval(updateCountdown, 1000);
+  updateCountdown(false);
+  window.setInterval(() => updateCountdown(true), 1000);
 
   /* =========================================================
      5. COPY VENUE ADDRESS
@@ -212,17 +250,13 @@
   }
 
   /* =========================================================
-     6. FALLING GOLD & MAROON CONFETTI PETALS (LIKE VIDEO)
+     6. FALLING GOLD & MAROON CONFETTI PETALS + CELEBRATION BURSTS
   ========================================================= */
-  const canvas = document.getElementById('confettiCanvas');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   if (canvas && !reducedMotion) {
     const ctx = canvas.getContext('2d');
     let w = (canvas.width = window.innerWidth);
     let h = (canvas.height = window.innerHeight);
 
-    const colors = ['#d4a238', '#f0cf7b', '#9d1b22', '#e89d6c'];
     const flakes = Array.from({ length: 28 }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
@@ -232,7 +266,7 @@
       vx: (Math.random() - 0.5) * 0.4,
       rot: Math.random() * Math.PI * 2,
       vRot: (Math.random() - 0.5) * 0.04,
-      color: colors[Math.floor(Math.random() * colors.length)],
+      color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
       alpha: Math.random() * 0.45 + 0.25
     }));
 
@@ -263,6 +297,30 @@
         ctx.fillRect(-f.w / 2, -f.h / 2, f.w, f.h);
         ctx.restore();
       }
+
+      for (let i = burstParticles.length - 1; i >= 0; i -= 1) {
+        const p = burstParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.12;
+        p.vx *= 0.985;
+        p.rot += p.vRot;
+        p.life -= 0.018;
+
+        if (p.life <= 0) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+
       window.requestAnimationFrame(animateConfetti);
     }
 

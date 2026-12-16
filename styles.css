@@ -242,6 +242,7 @@ body.envelope-locked {
   padding: 1.5rem 1.25rem;
   margin-top: 2.8rem;
   transition: transform 0.8s ease, opacity 0.6s ease;
+  animation: envelopeUiEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .envelope-overlay.opening .envelope-ui {
@@ -283,11 +284,16 @@ body.envelope-locked {
   height: 146px;
   display: grid;
   place-items: center;
-  transition: transform 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: waxSealFloat 3.6s ease-in-out infinite;
 }
 
 .wax-seal-trigger:hover {
-  transform: scale(1.06);
+  transform: scale(1.07);
+}
+
+.wax-seal-trigger:active {
+  transform: scale(0.95);
 }
 
 .wax-seal-svg {
@@ -354,6 +360,8 @@ body.envelope-locked {
 }
 
 .env-pill-btn {
+  position: relative;
+  overflow: hidden;
   margin-top: 0.85rem;
   display: inline-flex;
   align-items: center;
@@ -369,12 +377,29 @@ body.envelope-locked {
   font-weight: 500;
   cursor: pointer;
   box-shadow: 0 5px 14px rgba(62, 34, 20, 0.12);
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.25s ease;
+}
+
+.env-pill-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 240, 200, 0.65), transparent);
+  animation: pillShimmer 3.8s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .env-pill-btn:hover {
   transform: translateY(-2px);
   background: #ffffff;
+  box-shadow: 0 8px 20px rgba(62, 34, 20, 0.18);
+}
+
+.env-pill-btn:active {
+  transform: scale(0.96);
 }
 
 .play-square {
@@ -418,6 +443,8 @@ body.envelope-locked {
   height: 100%;
   object-fit: cover;
   object-position: center 22%;
+  animation: heroKenBurns 18s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .hero-vignette {
@@ -440,6 +467,7 @@ body.envelope-locked {
   z-index: 2;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='46' viewBox='0 0 120 46'%3E%3Cpath d='M0 0 H120 V14 Q90 30 60 14 Q30 30 0 14 Z' fill='%23f6efe6' opacity='0.9'/%3E%3Ccircle cx='22' cy='14' r='8' fill='%23e8a4a8'/%3E%3Ccircle cx='44' cy='18' r='7' fill='%23f6d378'/%3E%3Ccircle cx='66' cy='13' r='9' fill='%239d1b22'/%3E%3Ccircle cx='90' cy='18' r='7' fill='%23f6d378'/%3E%3Ccircle cx='108' cy='13' r='6' fill='%23e8a4a8'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
+  animation: edgeGarlandDrift 24s linear infinite;
 }
 
 .hero-badge-card {
@@ -453,6 +481,10 @@ body.envelope-locked {
   text-align: center;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
   backdrop-filter: blur(6px);
+}
+
+body:not(.envelope-locked) .hero-badge-card {
+  animation: heroBadgeEnter 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .hero-mantra-tag {
@@ -521,6 +553,16 @@ body.envelope-locked {
   align-items: center;
   justify-content: center;
   backdrop-filter: blur(4px);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.scroll-circle-cue:hover {
+  transform: scale(1.06);
+  border-color: var(--gold-light);
+}
+
+body:not(.envelope-locked) .scroll-circle-cue {
+  animation: fadeSlideUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
 }
 
 .scroll-label {
@@ -558,6 +600,7 @@ body.envelope-locked {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23c89b3c' stroke-width='0.9'%3E%3Ccircle cx='120' cy='120' r='110' stroke-dasharray='3 4'/%3E%3Ccircle cx='120' cy='120' r='92'/%3E%3Ccircle cx='120' cy='120' r='70' stroke-dasharray='2 3'/%3E%3Ccircle cx='120' cy='120' r='44'/%3E%3Cpolygon points='120,10 144,96 230,120 144,144 120,230 96,144 10,120 96,96'/%3E%3Cpolygon points='120,24 140,100 216,120 140,140 120,216 100,140 24,120 100,100' transform='rotate(45 120 120)'/%3E%3C/g%3E%3C/svg%3E");
   background-size: contain;
   background-repeat: no-repeat;
+  animation: mandalaSpin 60s linear infinite;
 }
 
 .maroon-heading {
@@ -592,7 +635,36 @@ body.envelope-locked {
   width: 58px;
   height: 58px;
   margin: 0 auto 0.9rem;
+  animation: emblemFloat 4.2s ease-in-out infinite;
 }
+
+.royal-paper-card .ganesh-emblem,
+.royal-paper-card .sanskrit-shloka,
+.royal-paper-card .royal-ornament-divider,
+.royal-paper-card .lineage-person,
+.royal-paper-card .sang-pill,
+.royal-paper-card .closing-bless-line {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.royal-paper-card.visible .ganesh-emblem,
+.royal-paper-card.visible .sanskrit-shloka,
+.royal-paper-card.visible .royal-ornament-divider,
+.royal-paper-card.visible .lineage-person,
+.royal-paper-card.visible .sang-pill,
+.royal-paper-card.visible .closing-bless-line {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.royal-paper-card.visible .sanskrit-shloka { transition-delay: 0.1s; }
+.royal-paper-card.visible .royal-ornament-divider { transition-delay: 0.2s; }
+.royal-paper-card.visible .lineage-person:first-child { transition-delay: 0.3s; }
+.royal-paper-card.visible .sang-pill { transition-delay: 0.42s; }
+.royal-paper-card.visible .lineage-person:last-child { transition-delay: 0.52s; }
+.royal-paper-card.visible .closing-bless-line { transition-delay: 0.64s; }
 
 .sanskrit-shloka {
   font-family: var(--font-dev);
@@ -720,11 +792,27 @@ body.envelope-locked {
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: transform 0.25s ease;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.heart-card:not(.revealed) {
+  animation: heartFloat 3.2s ease-in-out infinite;
+}
+
+.heart-card:nth-child(2):not(.revealed) {
+  animation-delay: 0.45s;
+}
+
+.heart-card:nth-child(3):not(.revealed) {
+  animation-delay: 0.9s;
 }
 
 .heart-card:hover {
-  transform: scale(1.06);
+  transform: scale(1.08);
+}
+
+.heart-card:active {
+  transform: scale(0.94);
 }
 
 .heart-foil {
@@ -765,8 +853,8 @@ body.envelope-locked {
   border-radius: 50%;
   box-shadow: 0 8px 20px rgba(126, 19, 25, 0.14);
   opacity: 0;
-  transform: scale(0.7);
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transform: scale(0.55) rotate(-8deg);
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .heart-revealed.month-txt {
@@ -781,7 +869,7 @@ body.envelope-locked {
 
 .heart-card.revealed .heart-revealed {
   opacity: 1;
-  transform: scale(1);
+  transform: scale(1) rotate(0deg);
 }
 
 .journey-title {
@@ -806,6 +894,27 @@ body.envelope-locked {
   border-radius: 12px;
   padding: 0.85rem 0.4rem;
   box-shadow: 0 6px 16px rgba(74, 24, 20, 0.07);
+  opacity: 0;
+  transform: translateY(16px) scale(0.95);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+.journey-block.visible .cd-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.journey-block.visible .cd-card:nth-child(1) { transition-delay: 0.06s; }
+.journey-block.visible .cd-card:nth-child(2) { transition-delay: 0.14s; }
+.journey-block.visible .cd-card:nth-child(3) { transition-delay: 0.22s; }
+.journey-block.visible .cd-card:nth-child(4) { transition-delay: 0.3s; }
+
+.cd-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(74, 24, 20, 0.12);
 }
 
 .cd-val {
@@ -815,6 +924,10 @@ body.envelope-locked {
   font-weight: 700;
   color: var(--ink-dark);
   line-height: 1.1;
+}
+
+.cd-val.tick-pop {
+  animation: cdTickPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .cd-unit {
@@ -833,7 +946,8 @@ body.envelope-locked {
   margin: 2.5rem 0 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='36' viewBox='0 0 90 36'%3E%3Cpath d='M0 18 Q22.5 8 45 18 T90 18' fill='none' stroke='%238c9b5b' stroke-width='1.5'/%3E%3Ccircle cx='18' cy='18' r='7' fill='%23efb440'/%3E%3Ccircle cx='45' cy='18' r='8' fill='%239d1b22'/%3E%3Ccircle cx='45' cy='18' r='3' fill='%23f7df8d'/%3E%3Ccircle cx='72' cy='18' r='7' fill='%23e88d72'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
-  background-position: center;
+  background-position: 0 center;
+  animation: garlandStripDrift 18s linear infinite;
 }
 
 /* =========================================================
@@ -873,12 +987,42 @@ body.envelope-locked {
   margin-bottom: 1rem;
 }
 
+.ceremony-block .date-chip,
+.ceremony-block .ceremony-quote,
+.ceremony-block .ceremony-arch-card {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+}
+
+.ceremony-block .ceremony-arch-card {
+  transform: translateY(24px) scale(0.97);
+}
+
+.ceremony-block.visible .date-chip,
+.ceremony-block.visible .ceremony-quote,
+.ceremony-block.visible .ceremony-arch-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.ceremony-block.visible .ceremony-quote { transition-delay: 0.1s; }
+.ceremony-block.visible .ceremony-arch-card { transition-delay: 0.18s; }
+
 .ceremony-arch-card {
   background: var(--ivory-card);
   border-radius: 26px;
   overflow: hidden;
   border: 1.5px solid var(--gold-line);
   box-shadow: var(--shadow-card);
+}
+
+.ceremony-arch-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(74, 24, 20, 0.15);
 }
 
 .arch-photo-box {
@@ -972,6 +1116,11 @@ body.envelope-locked {
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.venue-showcase-card:hover .venue-visual-header img {
+  transform: scale(1.05);
 }
 
 .venue-visual-overlay {
@@ -1019,6 +1168,8 @@ body.envelope-locked {
 }
 
 .maroon-pill-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1031,11 +1182,28 @@ body.envelope-locked {
   font-weight: 600;
   text-decoration: none;
   box-shadow: 0 8px 20px rgba(126, 19, 25, 0.28);
-  transition: transform 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.maroon-pill-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 232, 178, 0.32), transparent);
+  animation: pillShimmer 4.2s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .maroon-pill-btn:hover {
   transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(126, 19, 25, 0.36);
+}
+
+.maroon-pill-btn:active {
+  transform: scale(0.96);
 }
 
 .outline-maroon-btn {
@@ -1048,6 +1216,16 @@ body.envelope-locked {
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, color 0.2s ease;
+}
+
+.outline-maroon-btn:hover {
+  background: rgba(126, 19, 25, 0.06);
+  transform: translateY(-2px);
+}
+
+.outline-maroon-btn:active {
+  transform: scale(0.96);
 }
 
 .copy-toast {
@@ -1085,9 +1263,11 @@ body.envelope-locked {
 }
 
 .footer-heart-icon {
+  display: inline-block;
   font-size: 1.65rem;
   color: var(--maroon-vibrant);
   margin-bottom: 0.65rem;
+  animation: heartBeat 2s ease-in-out infinite;
 }
 
 .footer-warmly {
@@ -1126,6 +1306,17 @@ body.envelope-locked {
   font-weight: 600;
   text-decoration: none;
   box-shadow: 0 4px 12px rgba(74, 24, 20, 0.08);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.25s ease;
+}
+
+.footer-phone-pill:hover {
+  transform: translateY(-2px);
+  background: #fff9ef;
+  box-shadow: 0 8px 18px rgba(74, 24, 20, 0.14);
+}
+
+.footer-phone-pill:active {
+  transform: scale(0.96);
 }
 
 /* =========================================================
@@ -1221,13 +1412,89 @@ body.envelope-locked {
 ========================================================= */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(24px) scale(0.98);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+
+@keyframes envelopeUiEnter {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes waxSealFloat {
+  0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 6px 14px rgba(72, 6, 11, 0.25)); }
+  50% { transform: translateY(-6px) scale(1.025); filter: drop-shadow(0 12px 22px rgba(126, 19, 25, 0.36)); }
+}
+
+@keyframes pillShimmer {
+  0%, 60% { left: -120%; }
+  100% { left: 160%; }
+}
+
+@keyframes heroKenBurns {
+  0% { transform: scale(1.01) translate3d(0, 0, 0); }
+  100% { transform: scale(1.09) translate3d(0, -1.2%, 0); }
+}
+
+@keyframes heroBadgeEnter {
+  from { opacity: 0; transform: translateY(28px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mandalaSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes emblemFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes heartFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes cdTickPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.14); color: var(--maroon-royal); }
+  100% { transform: scale(1); }
+}
+
+@keyframes edgeGarlandDrift {
+  from { background-position-x: 0; }
+  to { background-position-x: 120px; }
+}
+
+@keyframes garlandStripDrift {
+  from { background-position-x: 0; }
+  to { background-position-x: 90px; }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.18); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.14); }
+  70% { transform: scale(1); }
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.9) translateY(14px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 @keyframes gentleBounce {
@@ -1447,6 +1714,10 @@ body.envelope-locked {
 
 .pass-modal[hidden] {
   display: none;
+}
+
+.pass-modal:not([hidden]) .pass-card {
+  animation: modalPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .pass-card {
