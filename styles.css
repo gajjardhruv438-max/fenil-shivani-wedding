@@ -1158,25 +1158,28 @@ body:not(.envelope-locked) .scroll-circle-cue {
 
 .venue-visual-header {
   position: relative;
-  height: 210px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
+  background: #2c070b;
 }
 
 .venue-visual-header img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 18%;
+  display: block;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .venue-showcase-card:hover .venue-visual-header img {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .venue-visual-overlay {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: linear-gradient(180deg, transparent 40%, rgba(44, 7, 11, 0.75) 100%);
   display: flex;
   align-items: flex-end;
